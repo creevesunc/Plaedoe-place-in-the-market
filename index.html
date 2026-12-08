@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PlaeDoe Direct — local pickup listings in Stuart, Virginia.">
+<title>PlaeDoe Direct | Local Marketplace</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#141d29;--panel2:#1b2938;--ink:#f4f7fb;--muted:#aab8c8;--accent:#f3b544;--line:#2c3a4a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1017,#101c29);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:34px 20px 24px;text-align:center;border-bottom:1px solid var(--line);background:#0b1017}
+.brand{font-weight:950;letter-spacing:.14em;font-size:clamp(1.8rem,5vw,3rem)}.tag{color:var(--muted);margin:8px 0 0}
+.wrap{max-width:1180px;margin:auto;padding:24px 18px}.notice{background:#182536;border:1px solid #40536a;border-radius:14px;padding:18px;margin-bottom:22px}.notice strong{color:var(--accent)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:10px;font:inherit}.tools input{flex:1;min-width:220px}
+.count{color:var(--muted);margin:8px 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.visual{min-height:145px;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,#33465d,#172332);font-size:3.5rem}.body{padding:16px;display:flex;flex-direction:column;flex:1}.category{font-size:.76rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}.card h2{font-size:1.12rem;line-height:1.3;margin:7px 0}.desc{color:var(--muted);font-size:.92rem;flex:1}.price{font-size:1.45rem;font-weight:850;margin:12px 0}.btn{display:inline-block;text-align:center;text-decoration:none;background:var(--accent);color:#16130b;padding:11px 14px;border-radius:10px;font-weight:800}.btn:hover{filter:brightness(1.08)}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:26px 16px;margin-top:30px}a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style></head>
+<body>
+<header><div class="brand">PLAEDOE DIRECT</div><p class="tag">Straightforward local listings · Stuart, Virginia</p></header>
+<main class="wrap">
+<section class="notice"><strong>LOCAL PICKUP & IN-PERSON PURCHASE ONLY</strong><br>There is no online checkout, shipping, or remote payment on this site. Send a pickup inquiry and wait for the seller to confirm availability and a meeting time.<br><br><b>Meetup location:</b> Walmart Supercenter, 19265 Jeb Stuart Hwy, Stuart, VA 24171</section>
+<div class="tools"><input id="search" type="search" placeholder="Search all listings…" aria-label="Search listings"><select id="category" aria-label="Filter by category"><option>All</option><option>Phones & Smartwatches</option><option>Computers & Gaming</option><option>Watches</option><option>Automotive</option><option>Vehicles</option></select></div>
+<p class="count" id="count" aria-live="polite">15 listings</p><section class="grid" id="products" aria-label="Product listings"></section>
+</main>
+<footer><b>PLAEDOE DIRECT</b><br>Stuart, VA 24171 · <a href="mailto:chasewreeves@gmail.com">chasewreeves@gmail.com</a> · <a href="tel:+12769682529">276-968-2529</a><br><small>Prices and availability are subject to seller confirmation. Listings are provided for local inquiry only.</small></footer>
+<script>
+const inventory=[
+{id:"pixel-10-vzw",cat:"Phones & Smartwatches",title:"Google Pixel 10 Pro XL (Unit 1 – Verizon Only)",desc:"16GB RAM / 512GB storage · stated 8.5/10 condition. Unit 1 is Verizon-only. Bundle both Pixel 10 Pro XL units for $700.",price:399.99,emoji:"📱"},
+{id:"pixel-10-unlocked",cat:"Phones & Smartwatches",title:"Google Pixel 10 Pro XL (Unit 2 – Unlocked)",desc:"16GB RAM / 512GB storage · stated 8.5/10 condition · factory unlocked. Bundle both units for $700.",price:399.99,emoji:"📱"},
+{id:"pixel-watch-4",cat:"Phones & Smartwatches",title:"Google Pixel Watch 4 (41mm – Verizon)",desc:"41mm LTE / Verizon smartwatch. Ask seller to confirm activation and account status.",price:199.99,emoji:"⌚"},
+{id:"pixel-8a",cat:"Phones & Smartwatches",title:"Google Pixel 8a (256GB)",desc:"256GB storage. Cracked front and back screens — priced for repair, parts, or a budget backup device.",price:79.99,emoji:"📱"},
+{id:"galaxy-s23-fe",cat:"Phones & Smartwatches",title:"Samsung Galaxy S23 FE (8GB / 128GB)",desc:"8GB RAM / 128GB storage · stated 8.5/10 condition.",price:179.99,emoji:"📱"},
+{id:"alienware-m18-r2",cat:"Computers & Gaming",title:"Alienware m18 R2 Gaming Laptop + AW720M Mouse",desc:"18-inch QHD+ 165Hz · Intel i9-14900HX · RTX 4070 · 32GB DDR5 · 1TB SSD. Includes AW720M wireless mouse.",price:1499.99,emoji:"💻"},
+{id:"alienware-aw720m",cat:"Computers & Gaming",title:"Alienware AW720M Tri-Mode Wireless Gaming Mouse",desc:"Lunar Light finish · tri-mode wireless / wired gaming mouse. Also included with the m18 R2 bundle.",price:74.99,emoji:"🖱️"},
+{id:"citizen-bl8004",cat:"Watches",title:"Citizen Eco-Drive Chandler Perpetual Calendar (BL8004-53E)",desc:"Light-powered Eco-Drive perpetual calendar dress watch, model BL8004-53E.",price:159,emoji:"⌚"},
+{id:"suncoast-watch",cat:"Watches",title:"SunCoast Gun Metal & Walnut Wood Chronograph Watch",desc:"Gun-metal stainless steel paired with walnut wood inlays and chronograph dials.",price:100,emoji:"⌚"},
+{id:"casio-gshock",cat:"Watches",title:"Casio G-Shock Digital Watch (Black & Gold)",desc:"Shock-resistant black and metallic-gold digital timepiece.",price:39.99,emoji:"⌚"},
+{id:"rustoleum-bed-kit",cat:"Automotive",title:"Rust-Oleum Truck Bed Professional Grade Kit (323529)",desc:"Professional-grade truck bed coating kit, model 323529. Two kits were listed; confirm remaining quantity.",price:59.99,emoji:"🚙"},
+{id:"duplicolor-bed-armor",cat:"Automotive",title:"Dupli-Color Bed Armor Truck Bed Liner (BAQ2010, 1 Qt)",desc:"Kevlar-reinforced DIY polyurethane truck bed liner coating, BAQ2010, one quart.",price:39.99,emoji:"🧰"},
+{id:"atf-3-quarts",cat:"Automotive",title:"Automatic Transmission Fluid (FRAM & Castrol)",desc:"Bundle: one quart FRAM Mercon V and two quarts Castrol Transmax ATF+4. Ask about individual quantities.",price:35,emoji:"🛢️"},
+{id:"blue-magic-polish",cat:"Automotive",title:"Blue Magic Metal Polish Cream (7 oz)",desc:"Seven-ounce metal polish cream for chrome, aluminum, brass, wheels and trim.",price:11.99,emoji:"✨"},
+{id:"chrysler-pacifica-2006",cat:"Vehicles",title:"2006 Chrysler Pacifica AWD (Tan) — 154,000 Miles",desc:"2-owner · seats 7 · 3.5L V6 · automatic · AWD. Seller reports minor bumps and scratches. Local inspection and purchase only.",price:4200,emoji:"🚗"}
+];
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){const q=document.querySelector("#search").value.trim().toLowerCase(),cat=document.querySelector("#category").value;const rows=inventory.filter(p=>(cat==="All"||p.cat===cat)&&(p.title+" "+p.desc+" "+p.cat).toLowerCase().includes(q));document.querySelector("#count").textContent=rows.length+" of "+inventory.length+" listings";document.querySelector("#products").innerHTML=rows.map(p=>{const subject=encodeURIComponent("Pickup inquiry: "+p.title);const body=encodeURIComponent("Hello, I’m interested in "+p.title+" (listed at "+money(p.price)+"). Is it still available? I would like to arrange a local pickup time.");return '<article class="card"><div class="visual" aria-hidden="true">'+p.emoji+'</div><div class="body"><span class="category">'+esc(p.cat)+'</span><h2>'+esc(p.title)+'</h2><p class="desc">'+esc(p.desc)+'</p><div class="price">'+money(p.price)+'</div><a class="btn" href="mailto:chasewreeves@gmail.com?subject='+subject+'&body='+encodeURIComponent(decodeURIComponent(body))+'">Arrange Pickup</a></div></article>'}).join("")||"<p>No listings match your search.</p>"}
+document.querySelector("#search").addEventListener("input",render);document.querySelector("#category").addEventListener("change",render);render();
+</script></body></html>
